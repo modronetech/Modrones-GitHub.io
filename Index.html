@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MoDrones Innovative Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Exo+2:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#D4A017;--g2:#F5C518;--n:#08152A;--n2:#0F2040;--n3:#162D56;--w:#EEF2FF;--gr:#7A90BB;--card:#0D1E3A}
+html{scroll-behavior:smooth}
+body{background:var(--n);color:var(--w);font-family:'Exo 2',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body.te{font-family:'Noto Sans Telugu','Exo 2',sans-serif}
+body.hi{font-family:'Noto Sans Devanagari','Exo 2',sans-serif}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;background:rgba(8,21,42,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,160,23,.2);transition:.3s}
+nav.sm{padding:6px 28px}
+.nb{display:flex;align-items:center;gap:10px}
+.nl{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--g);flex-shrink:0}
+.nn{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;color:var(--g);letter-spacing:2px;line-height:1.1}
+.ns{font-size:.5rem;letter-spacing:3px;color:var(--gr)}
+.nlinks{display:flex;gap:4px}
+.nlinks a{color:var(--gr);font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:4px;transition:.2s}
+.nlinks a:hover{color:var(--g);background:rgba(212,160,23,.08)}
+.lbs{display:flex;gap:4px}
+.lb{padding:5px 10px;border:1.5px solid rgba(212,160,23,.3);background:transparent;color:var(--gr);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:1px;cursor:pointer;border-radius:4px;transition:.2s}
+.lb.on,.lb:hover{border-color:var(--g);color:var(--g);background:rgba(212,160,23,.1)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--g);border-radius:2px;transition:.3s}
+.ham.op span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.ham.op span:nth-child(2){opacity:0}
+.ham.op span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+#mn{display:none;position:fixed;top:62px;left:0;right:0;z-index:998;background:rgba(8,21,42,.98);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,160,23,.2);padding:16px 24px;flex-direction:column;gap:12px}
+#mn.op{display:flex}
+#mn a{color:var(--w);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 0;border-bottom:1px solid rgba(212,160,23,.1)}
+#mn a:last-of-type{border:none}
+#mlb{display:flex;gap:8px;margin-top:6px}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,160,23,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,160,23,.04) 1px,transparent 1px);background-size:50px 50px;animation:bgmv 20s linear infinite}
+@keyframes bgmv{to{transform:translateY(50px)}}
+.hi2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.htag{display:inline-block;border:1px solid rgba(212,160,23,.5);color:var(--g);padding:5px 18px;font-size:.65rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:22px;border-radius:2px}
+.hlogo{width:150px;height:150px;border-radius:50%;overflow:hidden;border:3px solid var(--g);box-shadow:0 0 0 8px rgba(212,160,23,.08),0 0 40px rgba(212,160,23,.3);margin:0 auto 26px;animation:fl 6s ease-in-out infinite}
+.hlogo img{width:100%;height:100%;object-fit:cover}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hh1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,9vw,7rem);font-weight:800;letter-spacing:4px;text-transform:uppercase;line-height:.95;background:linear-gradient(135deg,var(--g2),var(--g),#9A6800);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.hh2{font-size:clamp(.65rem,2vw,.9rem);letter-spacing:7px;color:var(--gr);text-transform:uppercase;margin-bottom:16px;font-weight:500}
+.hdesc{font-size:clamp(.95rem,2.2vw,1.1rem);color:rgba(238,242,255,.82);max-width:580px;line-height:1.65;margin-bottom:34px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.bg{padding:13px 30px;background:linear-gradient(135deg,var(--g),#8A6000);color:#08152A;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;transition:.25s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);box-shadow:0 4px 20px rgba(212,160,23,.35);display:inline-block}
+.bg:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,160,23,.55)}
+.bo{padding:13px 30px;background:transparent;color:var(--g);font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;border:1.5px solid var(--g);cursor:pointer;border-radius:3px;transition:.25s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);display:inline-block}
+.bo:hover{background:rgba(212,160,23,.12);transform:translateY(-2px)}
+.scrl{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.sl{width:1px;height:40px;background:linear-gradient(to bottom,var(--g),transparent);animation:sp 2s infinite}
+@keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
+.st{font-size:.6rem;letter-spacing:3px;color:var(--g);text-transform:uppercase;opacity:.7}
+
+/* STATS */
+#stats{background:linear-gradient(135deg,var(--n2),var(--n3));border-top:1px solid rgba(212,160,23,.15);border-bottom:1px solid rgba(212,160,23,.15);padding:50px 24px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);max-width:1100px;margin:0 auto}
+.si{text-align:center;padding:20px 10px;border-right:1px solid rgba(212,160,23,.12)}
+.si:last-child{border-right:none}
+.sn{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--g);line-height:1;margin-bottom:6px}
+.sl2{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gr)}
+
+/* SECTIONS */
+.sec{position:relative;padding:80px 24px;max-width:1200px;margin:0 auto}
+.sfc{position:relative;padding:80px 24px}
+.sc{text-align:center}
+.slbl{display:inline-flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:var(--g);margin-bottom:10px;font-weight:700}
+.slbl::before{content:"";display:inline-block;width:28px;height:1.5px;background:var(--g)}
+.slbl.c::before{display:none}
+.stl{font-family:'Barlow Condensed',sans-serif;font-size:clamp(1.8rem,4.5vw,3rem);font-weight:800;letter-spacing:1px;text-transform:uppercase;line-height:1.05;margin-bottom:14px}
+.stl .gd{color:var(--g)}
+.sdsc{font-size:clamp(.9rem,1.8vw,1rem);color:var(--gr);line-height:1.7;max-width:580px}
+.sdsc.c{margin:0 auto 50px}
+.div{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,160,23,.35),transparent)}
+.gl{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:glp 3s ease-in-out infinite}
+@keyframes glp{0%,100%{opacity:.3}50%{opacity:.9}}
+
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.arings{width:100%;max-width:300px;aspect-ratio:1;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(212,160,23,.2)}
+.r1{width:90%;height:90%;animation:sp2 22s linear infinite}
+.r2{width:68%;height:68%;border-style:dashed;animation:sp2 14s linear infinite reverse}
+.r3{width:46%;height:46%;animation:sp2 9s linear infinite}
+@keyframes sp2{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.acl{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2.5px solid var(--g);z-index:2;box-shadow:0 0 20px rgba(212,160,23,.4)}
+.afs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.af{background:var(--card);border:1px solid rgba(212,160,23,.12);border-radius:8px;padding:18px;transition:.3s}
+.af:hover{border-color:rgba(212,160,23,.45);transform:translateY(-3px)}
+.afi{font-size:1.4rem;margin-bottom:7px}
+.aft{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:1px;color:var(--g);margin-bottom:4px;text-transform:uppercase}
+.afd{font-size:.78rem;color:var(--gr);line-height:1.5}
+
+/* MODELS */
+.mw{max-width:1000px;margin:0 auto}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.mc{background:var(--card);border:1px solid rgba(212,160,23,.18);border-radius:14px;overflow:hidden;transition:.35s;position:relative}
+.mc:hover{border-color:var(--g);transform:translateY(-7px);box-shadow:0 20px 50px rgba(212,160,23,.18)}
+.mc.ft{border-color:rgba(212,160,23,.5);box-shadow:0 0 30px rgba(212,160,23,.1)}
+.mbdg{position:absolute;top:16px;right:16px;background:var(--g);color:var(--n);font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:800;letter-spacing:2px;padding:3px 10px;border-radius:2px}
+.mh{padding:32px 28px 20px;background:linear-gradient(135deg,rgba(212,160,23,.07),transparent)}
+.miw{width:64px;height:64px;border-radius:50%;overflow:hidden;border:2.5px solid var(--g);margin-bottom:14px;box-shadow:0 0 16px rgba(212,160,23,.3)}
+.miw img{width:100%;height:100%;object-fit:cover}
+.mn2{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:var(--g);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.mtg{font-size:.82rem;color:var(--gr)}
+.msp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(212,160,23,.1)}
+.ms{background:var(--n2);padding:14px 20px}
+.msl{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--gr);margin-bottom:3px}
+.msv{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700}
+.mf{padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mm{font-size:.75rem;color:var(--gr);line-height:1.6}
+.vb{padding:9px 22px;background:linear-gradient(135deg,var(--g),#8A6000);color:var(--n);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-radius:3px;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);transition:.25s}
+.vb:hover{box-shadow:0 4px 16px rgba(212,160,23,.45)}
+
+/* SPECS */
+.stabs{display:flex;gap:10px;margin-bottom:50px;flex-wrap:wrap;justify-content:center}
+.stb{padding:10px 26px;background:transparent;border:1.5px solid rgba(212,160,23,.25);color:var(--gr);font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;border-radius:3px;transition:.25s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%)}
+.stb.on,.stb:hover{background:rgba(212,160,23,.13);border-color:var(--g);color:var(--g)}
+.sp{display:none}.sp.on{display:block}
+.scat{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--g);letter-spacing:3px;text-transform:uppercase;margin:36px 0 20px;padding-bottom:10px;border-bottom:1px solid rgba(212,160,23,.18);display:flex;align-items:center;gap:10px}
+.svg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;margin-bottom:30px}
+.svc{background:var(--card);border:1px solid rgba(212,160,23,.12);border-radius:10px;overflow:hidden;transition:.35s}
+.svc:hover{border-color:rgba(212,160,23,.5);transform:translateY(-5px);box-shadow:0 14px 36px rgba(212,160,23,.13)}
+.siw{position:relative;overflow:hidden;height:180px;background:linear-gradient(135deg,var(--n2),var(--n3))}
+.siw img{width:100%;height:100%;object-fit:cover;transition:.5s;display:block}
+.svc:hover .siw img{transform:scale(1.05)}
+.siw::after{content:attr(data-l);position:absolute;bottom:10px;left:14px;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:2px;color:var(--g);text-transform:uppercase;z-index:2}
+.siw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,21,42,.88) 0%,rgba(8,21,42,.1) 55%,transparent 100%)}
+.svb{padding:18px 20px}
+.svn{font-weight:700;font-size:.95rem;margin-bottom:5px}
+.svv{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;color:var(--g);margin-bottom:8px}
+.svd{font-size:.8rem;color:var(--gr);line-height:1.6}
+.tw{overflow-x:auto;border:1px solid rgba(212,160,23,.12);border-radius:10px;margin-top:30px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:rgba(212,160,23,.1);color:var(--g);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;padding:14px 20px;text-align:left;border-bottom:1px solid rgba(212,160,23,.18)}
+td{padding:12px 20px;border-bottom:1px solid rgba(212,160,23,.06)}
+td:first-child{color:var(--gr);font-size:.82rem}
+tr:hover td{background:rgba(212,160,23,.03)}
+.ck{color:#4CAF50}
+th:nth-child(3){color:var(--g2)}
+td:nth-child(3){color:var(--g2);font-weight:700}
+
+/* WHY */
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:50px auto 0}
+.wc{background:var(--card);border:1px solid rgba(212,160,23,.12);border-radius:14px;padding:32px 26px;transition:.35s;position:relative;overflow:hidden}
+.wc::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--g),var(--g2));transform:scaleX(0);transition:.35s}
+.wc:hover::before{transform:scaleX(1)}
+.wc:hover{border-color:rgba(212,160,23,.35);transform:translateY(-7px)}
+.wi{font-size:2.2rem;margin-bottom:16px}
+.wt{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;letter-spacing:1.5px;text-transform:uppercase}
+.wd{font-size:.85rem;color:var(--gr);line-height:1.7}
+
+/* APPS */
+.appsec{background:rgba(13,30,58,.5)}
+.ag2{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:50px auto 0}
+.ac{background:var(--card);border:1px solid rgba(212,160,23,.1);border-radius:10px;overflow:hidden;transition:.35s}
+.ac:hover{border-color:var(--g);transform:translateY(-5px) scale(1.02);box-shadow:0 14px 36px rgba(212,160,23,.18)}
+.ai{width:100%;height:140px;object-fit:cover;transition:.4s;display:block}
+.ac:hover .ai{transform:scale(1.06)}
+.ab{padding:14px 16px}
+.aico{font-size:1.3rem;margin-bottom:6px}
+.an{font-weight:700;font-size:.9rem;margin-bottom:3px}
+.ad{font-size:.75rem;color:var(--gr);line-height:1.5}
+
+/* CONTACT */
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1100px;margin:50px auto 0}
+.cc{background:var(--card);border:1px solid rgba(212,160,23,.12);border-radius:12px;padding:24px 18px;text-align:center;transition:.3s;display:flex;flex-direction:column;align-items:center}
+.cc:hover{border-color:var(--g);transform:translateY(-4px);box-shadow:0 12px 28px rgba(212,160,23,.13)}
+.ci{font-size:1.8rem;margin-bottom:10px}
+.clb{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-bottom:7px;font-weight:700}
+.cv{font-size:.88rem;font-weight:600;line-height:1.6}
+.cadr{font-size:.78rem;color:var(--gr);line-height:1.8;text-align:left;margin-top:4px}
+.cb{display:inline-block;margin-top:12px;padding:7px 16px;background:rgba(212,160,23,.1);border:1px solid rgba(212,160,23,.35);color:var(--g);font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:3px;transition:.25s}
+.cb:hover{background:rgba(212,160,23,.22)}
+.wab{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 18px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:5px;box-shadow:0 4px 14px rgba(37,211,102,.3);transition:.25s}
+.wab:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,.5)}
+
+/* FLOATING WA */
+#fwa{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.ftip{background:rgba(8,21,42,.95);border:1px solid rgba(37,211,102,.35);color:#25D366;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;padding:5px 12px;border-radius:3px;white-space:nowrap;opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
+#fwa:hover .ftip{opacity:1;transform:translateX(0)}
+.fab{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(37,211,102,.45);transition:.25s;animation:wap 3s ease-in-out infinite}
+.fab:hover{transform:scale(1.1)}
+@keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.45)}50%{box-shadow:0 4px 28px rgba(37,211,102,.7),0 0 0 6px rgba(37,211,102,.12)}}
+
+/* FOOTER */
+footer{background:var(--n2);border-top:1px solid rgba(212,160,23,.15);padding:44px 24px;text-align:center}
+.ftl{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;color:var(--g);letter-spacing:4px;text-transform:uppercase;margin-bottom:8px}
+.fts{font-size:.7rem;letter-spacing:3px;color:var(--gr);text-transform:uppercase;margin-bottom:20px}
+.ftlinks{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.ftlinks a{color:var(--gr);font-size:.8rem;letter-spacing:1px;transition:.2s}
+.ftlinks a:hover{color:var(--g)}
+.ftc{font-size:.72rem;color:rgba(122,144,187,.5)}
+.ftc a{color:var(--g)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .wg{grid-template-columns:1fr 1fr}
+  .ag2{grid-template-columns:repeat(2,1fr)}
+  .cg{grid-template-columns:repeat(2,1fr)}
+  .sg{grid-template-columns:repeat(2,1fr)}
+  .si:nth-child(2){border-right:none}
+  .si:nth-child(3){border-right:1px solid rgba(212,160,23,.12);border-top:1px solid rgba(212,160,23,.08)}
+  .si:nth-child(4){border-top:1px solid rgba(212,160,23,.08)}
+}
+@media(max-width:768px){
+  nav .nlinks,.lbs{display:none}
+  .ham{display:flex}
+  .ag{grid-template-columns:1fr}
+  .mg{grid-template-columns:1fr}
+  .wg{grid-template-columns:1fr}
+  .ag2{grid-template-columns:repeat(2,1fr)}
+  .cg{grid-template-columns:repeat(2,1fr)}
+  .sg{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .ag2{grid-template-columns:1fr 1fr}
+  .cg{grid-template-columns:1fr}
+  .svg2{grid-template-columns:1fr}
+  .hh1{font-size:3rem}
+  .sec,.sfc{padding:60px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<div id="fwa">
+  <div class="ftip" id="ftip">Chat on WhatsApp</div>
+  <a class="fab" href="https://wa.me/919160245527?text=Hello%20MoDrones!%20I%20am%20interested%20in%20your%20agricultural%20drones." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nb">
+    <img src="data:image/jpeg;base64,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" alt="MoDrones" class="nl">
+    <div><div class="nn">MoDrones</div><div class="ns">INNOVATIVE TECHNOLOGIES</div></div>
+  </a>
+  <div class="nlinks">
+    <a href="#about" data-k="n1">About</a>
+    <a href="#models" data-k="n2">Models</a>
+    <a href="#specs" data-k="n3">Specifications</a>
+    <a href="#apps" data-k="n4">Applications</a>
+    <a href="#contact" data-k="n5">Contact</a>
+  </div>
+  <div class="lbs">
+    <button class="lb on" onclick="setLang('en')">EN</button>
+    <button class="lb" onclick="setLang('te')">తె</button>
+    <button class="lb" onclick="setLang('hi')">हि</button>
+  </div>
+  <button class="ham" id="ham" onclick="togMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mn">
+  <a href="#about" onclick="closeMn()" data-k="n1">About</a>
+  <a href="#models" onclick="closeMn()" data-k="n2">Models</a>
+  <a href="#specs" onclick="closeMn()" data-k="n3">Specifications</a>
+  <a href="#apps" onclick="closeMn()" data-k="n4">Applications</a>
+  <a href="#contact" onclick="closeMn()" data-k="n5">Contact</a>
+  <div id="mlb">
+    <button class="lb on" onclick="setLang('en')">EN</button>
+    <button class="lb" onclick="setLang('te')">తె</button>
+    <button class="lb" onclick="setLang('hi')">हि</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"></div>
+  <div class="hi2">
+    <div class="htag" data-k="h1">🌾 Future of Precision Agriculture</div>
+    <div class="hlogo"><img src="data:image/jpeg;base64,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" alt="MoDrones Logo"></div>
+    <h1 class="hh1">MoDrones</h1>
+    <p class="hh2" data-k="h2">Innovative Technologies</p>
+    <p class="hdesc" data-k="h3">Revolutionizing Indian Agriculture with Autonomous Spraying Drones — Mehra X-16 &amp; Mehra X-20</p>
+    <div class="hbtns">
+      <a href="#models" class="bg" data-k="h4">Explore Models</a>
+      <a href="#specs" class="bo" data-k="h5">View Specifications</a>
+    </div>
+  </div>
+  <div class="scrl"><div class="sl"></div><span class="st" data-k="h6">Scroll</span></div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="sg">
+    <div class="si rv"><div class="sn" data-count="600">0</div><div class="sl2" data-k="s1">Acres / Day Coverage</div></div>
+    <div class="si rv" style="transition-delay:.1s"><div class="sn" data-count="20">0</div><div class="sl2" data-k="s2">KG Max Payload (X-20)</div></div>
+    <div class="si rv" style="transition-delay:.2s"><div class="sn" data-count="100000">0</div><div class="sl2" data-k="s3">Hours Power System Life</div></div>
+    <div class="si rv" style="transition-delay:.3s"><div class="sn" data-count="10">0</div><div class="sl2" data-k="s4">Year Frame Lifespan</div></div>
+  </div>
+</div>
+
+<div class="gl"></div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="ag">
+    <div class="rv" style="display:flex;align-items:center;justify-content:center">
+      <div class="arings">
+        <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5jUVIBTQKkAqyRVFSKKaoqRRTEOUVKgpqipkFMByCplFNQVMooAVRUyimqKlUUAOUVMtMUVKooAkSpVNRqDUi0gJRUimoVPpTgaQFhT604H61ADTt3rSGTbuaUN+VRA0bvekM82AqRRTVqRRVkj1FSKKaoqRaYD1FTKKjUVKoxQBIoqZRUaVKtAh6iplFRrUi0ASLUg9qjBp6mgCZaeDUIOKeDQBKDzTqi3Uu6kMlB4xS7qi3UbqAJt3Sgt+NRbuaN30qRnCLUi1GKXnFUImBA6kCrEUZfGGj/F1H9aypojIeaha3C9aE11BrsdDPC9vB5rGJlyFwkyMefYHNWJLYpciFZI2JRXBZgmQfqa53SoIZZ281N6r0BJFbmp2Nnd2kcoVbW4D7S4ztZQowCo6H3HXvW0Yc0eZIxlNxlZs0I9PuGGV8g/S4j/8AiqZJE8L7ZAA3Xhgf5GsOLR4Wxm8hI9w/+FakVklvDiGe2x6BiM/pRyN7IfPbdk29VGSQBVi3Vph+7UketZaoylpJcSFTwo6e1eveAvAenX0McviK+umdxnyLRljVPYsQST+Qrix2Ow+XQVTEt69Ers3oYetim/Yq9tzgBYXJAKx7vZWBP5VA25HKupVh1BGCK931v4Q6ZLYvN4U1e5jvFGVtb9ldJD/dDgAqT6nIrxiSRLyMxXe6KWMlNxGWjYHBU+2e1Vgcbhcxi3hZ3a3XUyrQq4d2qrQzDcRqwVnRSexOKnixJ9ySH8ZUH8zWdfeHPOkLNe2jeh3N/wDE1QbwwACftlsPxb/4muz2UusTP2kXtI6G6JtRCZDGwlcIPKlRyD6kBqmMf+lSwpJGTGcZd1jzkZBwxrn9I0S3iv5FutlyFRWQqxA5J/wqz4n0u1mMM9tD5E0jsZNjfK3TGF7de1U6Voc7X4kqrefKn+BuG0mAyDAR7XEZ/wDZqruSrFWxkehB/lXMQaNHuBk+Ye9bduiwxhIwFUdAKwbXRG6TW7Le73o3VFu9KQtUlHIinAU0U8UAG2oZ0JFWRQVzQBnQPNbuTGBz61bP2zUVS32tId2VRFySelSFABnFbHgFyfFcQzwIpP5VnWqulSlJdEXSpqpUSfUrnwpJY2vn6xqEOnFhlImy8jf8BWsJpbiBvklZkB4z3H0rb19Qde1FjyftEgyeeNx4qr9keS2EyoWjLFeBnGMdfzqqFOpy80pav5E1qkOblitEWNKvop0aKc7S4xkdiDkH8x0r0HQvEVxabDK+AP4l+ZT+I6fjXk5tHLnyclgCxA54HU1PDc30RwrZ+pqMZg6eMio1lt1NMJi6mEbdJ6Poz3e4+J5srQizje4usfKCCEB9ST2+leS3+pPD5hLCa8mdpXPbcxyT+dZPm3s/EkxUe1T2lqWdY4Y3llboFBLGoy/LcPlqlKgrN7tixuNqYxr2trLoihc3F5Icz3EiqTzt7fhXV2XgCbW9LF14a1y01e5UZls1Zopk/wCAv1qax8F317hrto7SPuGO5/yH9TWZc6auieNIIrSSRfJvIgjhsNtLKRyPY1lWrqtJxoVPeir918/+AzOjOF+VrcyFTVdFupLaW3kguBwyTKQw/A1r2k93cKGu3Bx91QMAf5xXcfGTD+NnZuT5CDn6tXFrx06VtgsTKvh4VHpzK9i61KMKjXVE4pd1RbqC1bkEpb3pN1RbqaWpAc8KeDUQNSA0wJBTxUYNPzTAbIeK0/AHHipM/wDPGT+VZcnSp/DF2tj4jtpJWCRvuiLHoNwwD+eK58VFyoyiuzNaDtUi33LGuhjrWofKx/0iQ8Dr8/8A9eoAj+VabRICkswyoIIHGOnStHxXYXEOszyxvN5dwxlXEmME/eXr2Ofwx61lCO5FvHuneMhm3Ey49MZ5rrw8lOnFrsjmqrlm0+5a0+W5EyFnkLiCUhmXJ3YbHJFIirOqkqIJSASCpEbHGeD/AA/Q8fTpUEDqsnz6mDlWGC7HBI4NO8i6xuS9LL6i4P8ALrWyfYza7hcq9tlZVKsBnB7ium0m8i0nR4ZVXzLi4UHav3nY9F+grmGS2K7bjUAWxjpu/mRT4YbnEX2S8gkWJSqEsFZAT6N/9euTG0JYhKK26oSStqdzZ6m9nE9zqk6+a455+VB/dUd/6muTur46h4nt7tht8y8iIHoAygfoBVJrVg/mXt0m7+8zFz+HatjwrpEera9ZLbzmSKCVZpjsxhVOeuepIwK5Y4OGCpzrVHrY0oRc6kVHXU6r4uvu8YOw/wCeCfzauM3Vs+OdUTVfEt1PEwaJcRKR0O3qR+JNYO6ll1N08LThLdJHXiZKVWTXcl3UFqi3Um6uwxJN1JuqItRupAYwp4qMGng0DJAafmol5IA5J7VKUZcblZfqMUXFYRuRVO4j3CrqqWOFBJ9AM02SMg4ZSD6EYoGamm69Bc2Y07xApeIYCT85XAwCccgj+8PoQRT7jwwVT7RZN/aFqeVMbgkfUd/wP4CsGSIHtTrP7baP5thJPGe5jzg/Xsaw9m6b5qbt5dDXnU1aa+fUmle2icxzWBVh1DKyt/OmBdOYZVpo/wDYLgj+Va8fiW42LFrVhDeRdMsuxv8AD8sVMkXhvUWAhupdNmP8M65TP1/+vWixNv4kbemq/DX8CHQv8D/Qw1lsIxgW3mj1O7+hFSQx6fcSARC4hlPRIznP0B5/Wtk2/h3TyftN5PqUo/5Z2q7U/wC+v/r0f8JNPApj0WwtdOQ/xhd8h/E//XpPFOX8KF/XRf5/gCw6j8cremv/AAPxJ7PwqNn2jU2NraDkyXTYbHsP8TVi41y1stPbTPDcbRW7f625bh5fp3/H8gK5y4luL2Xzb24luJPWRs4+g6CnLx0rJ0ZVWpV3e3Rbf8H5miqKmrUlbz6/8AlB4pd1R5ozXSYD91IWphNNJoGSbqTdUeaTdSAzgacDUYNLmmAjs5kQIxViwwQcHOa9Ov2i1lbzR3cm5hCSRM56OV4P0P3T9Qe1eZwyCG6ilaMyLGwbbuxnHvWk+tSnXU1OGARvtCyR7yQ4xg9uM8fjXFiaMqslKPRO3rodeHqwhFqXX8jpfBgGl6haNcqVvrzesaHhoo1ByT6EkY+gqS50cav4u1lp5nS1gk3yMOWIK5AGfbNcq2sznxAmqSR73Q/LHuwAMYAzjpzVtfFV3BrEmoWlukZmVVmhdi6SFRgHtjiueVCvzupHdr8b7fcbRrUeVQlsn+n+Zo6H/wAI9rmoHTzY3lmzqTDOLneTgZ5UjHStvwHFPo+o+JLA3DOtuFIKMQpOGIYDsSMVx9trNtaXn2vT9JS3uMELunZ0TPBwuP5mpNF8TT6bcXs0lt9qmu2zKzSbc9eMAe5or4erUhKMb2aWjd9b/wCQUatKEoye+u3axLo/jDW4b2BLy6bULWRlSSC5USBgTjjI611eq+HdDbxpZ2n2dkt7yCSR44JNnlumeV4PBA6djnHpXHW2sWltKktjodtFOnKSTTvLtPqAcCm2WvXdtr41a5X7XcBGQBm2gAjHYdAO1Oph6jblSXLo+2r6baaEwq00lGo+bVfJdTYuNO0g6jLodjFeHVftIhSeVgIsZ+bgc8Dv3xS66NC8OakNPuLC71B0VWnnFz5WMjOFUA9j3Nc9qOpzz622q2qm2uDL54Abftfvzjp7Vf1LxBbaxMk+q6MJLsKFaSC5aNZAOm5cH9D0q/Y1k43batrrrf8ADQn2lNp2STvpppY6mfwvYW3iXRYQ80+k6nuC/OEljITcOcYI5Hb1+tNttP8ADqeN5vD88Goy7pTHHOJ1UIdu4DAGT9f0rm5fFd7JrtjqE0CMlnkQWyMVROMdeSf/AKwqF/EL/wDCWprwsx5ofzDD5pxu27euM49qwVHFNe/J/D0f2r6fh8i3PDp+6uv4HV2Hg6O41zW4ZLhxYaYxDOCqvJldwUE/KvHUngU200TS9Q0+83+TpN7Eu6AvqkVwk3X5Wwcqfccc1gQ+M9QtdevdStYIxHe4+0WkjF0fAx1wMcfzPWqd7qmlzxSG08N2drO4PzmZ5Auf7qnj881Sp4ty959trad76rr5PyE5UEvdXf8A4HT/ACOu03w1b3Hhqx1GxtG1u5nG6aCO8WDyR/dAxkt65P4VyOrRrBqNzElvPbIrkLDcf6xB6N70mnavbWTWc0OlmO9twAZ4rtoxKQerKB+eOtN1jVbjWNQlvbwr50mBhBgKAMAD6CujDwrRqPn1Wv59rtfPQxqum4rl3/r+upWJpuaYWpM12HOUgacDTAaXNMQ+nCmA04GgB2KUAU0GnZoAcAKcAKZmlBoAeKKbmjNMB2KABSZozSAXFHFJmjNAC8UcU3NGaBi8UZpuaTNADyaTNNzSZpAVQacDTKUUxD80uaYDS5oAeDTs1HmlzQBJmlzUeaXNAEmaM0zNGaAH5ozTM0ZoAkzSZpmaM0DH5pM03NJmgB+aTNNzSZpAOzRmm5pM0AQ0tNopgOBpc02igB+aXNMpaAHg0ZplLmgB+aXNR5pc0APzRmmZozQA/NJmm5ozSAdmjNNzRmgBc0ZpuaM0ALmjNJmkzQB//9k=" alt="MoDrones" class="acl">
+      </div>
+    </div>
+    <div>
+      <p class="slbl" data-k="a0">Who We Are</p>
+      <h2 class="stl rv" data-k="a1">Pioneering <span class="gd">Drone Technology</span> for Indian Farmers</h2>
+      <p class="sdsc rv" data-k="a2">MoDrones Innovative Technologies is dedicated to transforming agriculture across India. Our Mehra X series drones deliver autonomous, precise, and efficient crop protection — covering up to 600 acres per day with minimal human intervention.</p>
+      <div class="afs">
+        <div class="af rv"><div class="afi">🤖</div><div class="aft" data-k="af1t">Fully Autonomous</div><div class="afd" data-k="af1d">AI-powered route planning with zero manual effort</div></div>
+        <div class="af rv" style="transition-delay:.08s"><div class="afi">💧</div><div class="aft" data-k="af2t">Precision Spraying</div><div class="afd" data-k="af2d">Variable spray width 4-7m, reducing waste</div></div>
+        <div class="af rv" style="transition-delay:.14s"><div class="afi">🛡️</div><div class="aft" data-k="af3t">Military-Grade Build</div><div class="afd" data-k="af3d">Aerospace carbon fibre &amp; aluminium</div></div>
+        <div class="af rv" style="transition-delay:.2s"><div class="afi">🌙</div><div class="aft" data-k="af4t">Night Operations</div><div class="afd" data-k="af4d">24/7 crop protection capability</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<!-- MODELS -->
+<div class="sfc sc" id="models">
+  <div class="mw">
+    <p class="slbl c" style="justify-content:center" data-k="m0">Our Fleet</p>
+    <h2 class="stl rv" data-k="m1">The <span class="gd">Mehra X</span> Series</h2>
+    <p class="sdsc c rv" data-k="m2">Two powerful drones engineered for every terrain, every crop, every need.</p>
+    <div class="mg">
+      <div class="mc rv">
+        <div class="mh">
+          <div class="miw"><img src="data:image/jpeg;base64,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" alt="Mehra X-16"></div>
+          <div class="mn2">Mehra X-16</div>
+          <div class="mtg" data-k="m3">16L Precision Agriculture Drone</div>
+        </div>
+        <div class="msp">
+          <div class="ms"><div class="msl" data-k="tk">Tank</div><div class="msv">16 L</div></div>
+          <div class="ms"><div class="msl" data-k="pl">Payload</div><div class="msv">16 KG</div></div>
+          <div class="ms"><div class="msl" data-k="sw">Spray Width</div><div class="msv">4–6 m</div></div>
+          <div class="ms"><div class="msl" data-k="cv">Coverage</div><div class="msv">500 acres/day</div></div>
+        </div>
+        <div class="mf">
+          <div class="mm">Battery: 12S 16000mAh<br>Power: X9</div>
+          <button class="vb" onclick="openSpec('x16')" data-k="vs">View Specs</button>
+        </div>
+      </div>
+      <div class="mc ft rv" style="transition-delay:.12s">
+        <div class="mbdg" data-k="fl">FLAGSHIP</div>
+        <div class="mh">
+          <div class="miw"><img src="data:image/jpeg;base64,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" alt="Mehra X-20"></div>
+          <div class="mn2" style="color:var(--g2)">Mehra X-20</div>
+          <div class="mtg" data-k="m4">20L Advanced Agriculture Drone</div>
+        </div>
+        <div class="msp">
+          <div class="ms"><div class="msl" data-k="tk">Tank</div><div class="msv" style="color:var(--g2)">20 L</div></div>
+          <div class="ms"><div class="msl" data-k="pl">Payload</div><div class="msv" style="color:var(--g2)">20 KG</div></div>
+          <div class="ms"><div class="msl" data-k="sw">Spray Width</div><div class="msv" style="color:var(--g2)">5–7 m</div></div>
+          <div class="ms"><div class="msl" data-k="cv">Coverage</div><div class="msv" style="color:var(--g2)">600 acres/day</div></div>
+        </div>
+        <div class="mf">
+          <div class="mm">Battery: 14S 20000mAh<br>Power: X9PLUS</div>
+          <button class="vb" onclick="openSpec('x20')" data-k="vs">View Specs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gl"></div>
+
+<!-- SPECS -->
+<div class="sfc" id="specs">
+  <div style="max-width:1200px;margin:0 auto">
+    <p class="slbl c" style="justify-content:center" data-k="sp0">Technical Details</p>
+    <h2 class="stl rv sc" data-k="sp1">Complete <span class="gd">Specifications</span></h2>
+    <p class="sdsc c rv" data-k="sp2">Every detail of both Mehra X drones with visual explanations.</p>
+    <div class="stabs">
+      <button class="stb on" id="tb16" onclick="switchTab('x16')" data-k="tb1">Mehra X-16</button>
+      <button class="stb" id="tb20" onclick="switchTab('x20')" data-k="tb2">Mehra X-20</button>
+      <button class="stb" id="tbcm" onclick="switchTab('cmp')" data-k="tb3">Compare Both</button>
+    </div>
+
+    <!-- X16 -->
+    <div class="sp on" id="panel-x16">
+      <div class="scat">🏗️ <span data-k="c1">Structure &amp; Dimensions</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="DRONE FRAME"><img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600&q=80" alt="Agriculture Drone" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="f1n">Frame Material</div><div class="svv">Aerospace Carbon Fibre + Aluminium</div><div class="svd" data-k="f1d">Military-grade 40mm carbon fibre arms with aerospace aluminium. Built for 10+ years of heavy agricultural use across all terrains.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="COMPACT FOLD"><img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=600&q=80" alt="Drone Compact Body" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="f2n">Folded Dimensions</div><div class="svv">101 × 610 × 575 mm</div><div class="svd" data-k="f2d">Lateral folding design for ultra-compact transport. Fits in any vehicle — easy to carry to remote fields.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="34-INCH PROPELLERS"><img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=600&q=80" alt="Drone Propellers" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="f3n">Propeller</div><div class="svv">34-inch Folding Paddle</div><div class="svd" data-k="f3d">Large folding propellers generate massive lift for 16 KG payloads. Fold-away design protects blades during transport.</div></div></div>
+      </div>
+      <div class="scat">⚡ <span data-k="c2">Power &amp; Performance</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="12S BATTERY PACK"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt="Drone Battery Pack" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="p1n">Battery Pack</div><div class="svv">12S 16000mAh High-Voltage</div><div class="svd" data-k="p1d">High-voltage lithium pack with 16,000mAh capacity. Supports 7–20 minutes of flight per charge with fast-charging system.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="X9 MOTOR SYSTEM"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80" alt="Drone Motor" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="p2n">Power System</div><div class="svv">X9 Brushless Motor</div><div class="svd" data-k="p2d">Waterproof X9 brushless motors with fully sealed ESC rated for 100,000+ hours. Reliable in rain, dust and humidity.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="NIGHT OPERATIONS"><img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=600&q=80" alt="Night Sky Drone" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="p3n">Night Flight Capability</div><div class="svv">✅ Full 24/7 Operations</div><div class="svd" data-k="p3d">Built-in night flight systems allow round-the-clock crop protection. Night spraying reduces pesticide evaporation significantly.</div></div></div>
+      </div>
+      <div class="scat">💧 <span data-k="c3">Spray System</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="SPRAY WIDTH: 4–6m"><img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=600&q=80" alt="Drone Spraying Crops" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="s1n">Spray Width</div><div class="svv">4–6 Metres</div><div class="svd" data-k="s1d">Core 4m spray width expanding to 6m. Adapts to different crop rows — minimises waste while maximising coverage per flight.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="NOZZLE: 5 L/MIN"><img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80" alt="Drone Spray Agriculture Field" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="s2n">Spray Nozzle System</div><div class="svv">5 L/min Flow Rate</div><div class="svd" data-k="s2d">High-speed mist or pressure spray nozzles delivering fine, even droplets for complete crop coverage with minimal product use.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="500 ACRES/DAY"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Aerial Crop Field Coverage" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="s3n">Daily Coverage</div><div class="svv">≤500 Acres/Day</div><div class="svd" data-k="s3d">Replaces 50+ manual sprayers per day. Dramatically reduces labour cost and gets critical pest control done at the right time.</div></div></div>
+      </div>
+      <div class="scat">🛰️ <span data-k="c4">Navigation &amp; Smart Systems</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="GPS NAVIGATION"><img src="https://images.unsplash.com/photo-1579547621706-1a9c79d5c9f1?w=600&q=80" alt="Drone GPS Aerial Mapping" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="n1n">GPS &amp; Auto Navigation</div><div class="svv">Multi-Constellation GPS</div><div class="svd" data-k="n1d">Full autonomous route planning, A-B point memory, 5km range. Auto return-to-base on low battery or signal loss.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="OBSTACLE AVOIDANCE"><img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600&q=80" alt="Drone Field Sensor" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="n2n">Obstacle Avoidance</div><div class="svv">Auto + Optional Waveform Radar</div><div class="svd" data-k="n2d">Detects trees, power lines and structures in real time. Automatically reroutes to prevent collisions during missions.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="REMOTE CONTROLLER"><img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=600&q=80" alt="Drone Remote Controller" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="n3n">Remote Controller</div><div class="svv">5.5-inch High-Brightness Screen</div><div class="svd" data-k="n3d">Touchscreen controller with live video feed. Supports manual, smart and fully automatic flight modes.</div></div></div>
+      </div>
+      <div class="scat">📋 <span data-k="ct">Full Specification Table</span></div>
+      <div class="tw rv"><table><thead><tr><th>Specification</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Material</td><td>Aerospace Carbon Fibre + Aluminium</td></tr>
+        <tr><td>Wheelbase</td><td>1580 mm</td></tr>
+        <tr><td>Folded Size</td><td>101 × 610 × 575 mm</td></tr>
+        <tr><td>Max Takeoff Weight</td><td>40 KG</td></tr>
+        <tr><td>Max Payload</td><td>16 KG</td></tr>
+        <tr><td>Aircraft Weight</td><td>18 KG</td></tr>
+        <tr><td>Tank Capacity</td><td>16 L</td></tr>
+        <tr><td>Flight Altitude</td><td>≤20 m</td></tr>
+        <tr><td>Flight Radius</td><td>≤5000 m</td></tr>
+        <tr><td>Flight Time</td><td>7–20 minutes</td></tr>
+        <tr><td>Flight Speed</td><td>1–12 m/s</td></tr>
+        <tr><td>Power System Life</td><td>≥100,000 hours</td></tr>
+        <tr><td>Frame Lifespan</td><td>≥10 years</td></tr>
+        <tr><td>Spray Width</td><td>4–6 m</td></tr>
+        <tr><td>Spray Flow Rate</td><td>5 L/min</td></tr>
+        <tr><td>Coverage/Day</td><td>≤500 acres</td></tr>
+        <tr><td>Safe Wind Speed</td><td>≤Level 7</td></tr>
+        <tr><td>Battery</td><td>12S 16000mAh</td></tr>
+        <tr><td>Power System</td><td>X9</td></tr>
+        <tr><td>Propeller</td><td>34-inch Folding</td></tr>
+        <tr><td>GPS &amp; Auto Return</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Night Flight</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Waterproof</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Video Transmission</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Obstacle Avoidance</td><td>Auto + Optional Radar</td></tr>
+        <tr><td>Foldable Body</td><td>Horizontal Folding</td></tr>
+        <tr><td>Target Crops</td><td>All Crops &amp; Fruit Trees</td></tr>
+        <tr><td>Terrain</td><td>All Terrains</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- X20 -->
+    <div class="sp" id="panel-x20">
+      <div class="scat">🏗️ <span data-k="c1">Structure &amp; Dimensions</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="DRONE FRAME"><img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=600&q=80" alt="Agriculture Drone Frame" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="f1n">Frame Material</div><div class="svv">Aerospace Carbon Fibre + Aluminium</div><div class="svd" data-k="x20f1d">40mm aerospace carbon fibre frame tuned for 43.8 KG max takeoff. Same military-grade build rated for 10+ years.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="COMPACT FOLD"><img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=600&q=80" alt="Drone Compact Folded" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="f2n">Folded Dimensions</div><div class="svv">101 × 610 × 575 mm</div><div class="svd" data-k="x20f2d">Despite 4 KG extra payload over X-16, folds to identical compact size. Modular design, quick assembly without tools.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="36-INCH PROPELLERS"><img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=600&q=80" alt="Drone 36 inch Propellers" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="f3n">Propeller</div><div class="svv">36-inch Folding Paddle</div><div class="svd" data-k="x20f3d">Upgraded 36-inch paddles — 2 inches larger than X-16 — generating extra lift for the heavier 20 KG payload.</div></div></div>
+      </div>
+      <div class="scat">⚡ <span data-k="c2">Power &amp; Performance</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="14S BATTERY PACK"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt="Drone 14S Battery" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="p1n">Battery Pack</div><div class="svv">14S 20000mAh High-Voltage</div><div class="svd" data-k="x20p1d">14-series 20,000mAh — 25% more capacity than X-16. Higher voltage feeds the X9PLUS motors for maximum power output.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="X9PLUS MOTOR"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&q=80" alt="X9PLUS Drone Motor" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="p2n">Power System</div><div class="svv">X9PLUS (Upgraded)</div><div class="svd" data-k="x20p2d">X9PLUS delivers higher torque and thrust than X9. Combined with 14S battery and 36-inch propellers for maximum efficiency.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="NIGHT OPERATIONS"><img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=600&q=80" alt="Drone Night Sky" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="p3n">Flight Stability</div><div class="svv">✓✓✓ Maximum Rating</div><div class="svd" data-k="x20p3d">Maximum stability rating with multi-directional hover. Auto-corrects against Force-7 winds for consistent spray patterns.</div></div></div>
+      </div>
+      <div class="scat">💧 <span data-k="c3">Advanced Spray System</span></div>
+      <div class="svg2">
+        <div class="svc rv"><div class="siw" data-l="SPRAY WIDTH: 5–7m"><img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=600&q=80" alt="Drone Spraying Crops Wide" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="s1n">Spray Width</div><div class="svv">5–7 Metres (Core: 5m)</div><div class="svd" data-k="x20s1d">1 metre wider than X-16. This extra width plus the larger 20L tank gives the X-20 a 20% efficiency advantage per flight.</div></div></div>
+        <div class="svc rv" style="transition-delay:.08s"><div class="siw" data-l="NOZZLE: 8 L/MIN"><img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&q=80" alt="Drone Spray Nozzle Field" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="s2n">Ultra High-Pressure Nozzle</div><div class="svv">8 L/min (Optional)</div><div class="svd" data-k="x20s2d">Optional ultra-high-pressure mist nozzle — 60% higher flow than X-16. Perfect for dense foliage and high-value crops.</div></div></div>
+        <div class="svc rv" style="transition-delay:.16s"><div class="siw" data-l="600 ACRES/DAY"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Aerial View Crop Field" loading="lazy" onerror="this.style.display='none'"></div><div class="svb"><div class="svn" data-k="s3n">Daily Coverage</div><div class="svv">≤600 Acres/Day</div><div class="svd" data-k="x20s3d">100 more acres daily than X-16. Protects over 2.4 million sq. metres of crops every single day.</div></div></div>
+      </div>
+      <div class="scat">📋 <span data-k="ct">Full Specification Table</span></div>
+      <div class="tw rv"><table><thead><tr><th>Specification</th><th>Value</th></tr></thead><tbody>
+        <tr><td>Material</td><td>Aerospace Carbon Fibre + Aluminium</td></tr>
+        <tr><td>Wheelbase</td><td>1580 mm</td></tr>
+        <tr><td>Folded Size</td><td>101 × 610 × 575 mm</td></tr>
+        <tr><td>Max Takeoff Weight</td><td>43.8 KG</td></tr>
+        <tr><td>Max Payload</td><td>20 KG</td></tr>
+        <tr><td>Aircraft Weight</td><td>18 KG</td></tr>
+        <tr><td>Tank Capacity</td><td>20 L</td></tr>
+        <tr><td>Flight Altitude</td><td>≤20 m</td></tr>
+        <tr><td>Flight Radius</td><td>≤5000 m</td></tr>
+        <tr><td>Flight Time</td><td>7–20 minutes</td></tr>
+        <tr><td>Flight Speed</td><td>1–12 m/s</td></tr>
+        <tr><td>Power System Life</td><td>≥100,000 hours</td></tr>
+        <tr><td>Frame Lifespan</td><td>≥10 years</td></tr>
+        <tr><td>Spray Width</td><td>5–7 m (Core: 5m)</td></tr>
+        <tr><td>Spray Flow Rate</td><td>4–8 L/min</td></tr>
+        <tr><td>Ultra HP Option</td><td>8 L/min</td></tr>
+        <tr><td>Coverage/Day</td><td>≤600 acres</td></tr>
+        <tr><td>Safe Wind Speed</td><td>≤Level 7</td></tr>
+        <tr><td>Battery</td><td>14S 20000mAh</td></tr>
+        <tr><td>Power System</td><td>X9PLUS</td></tr>
+        <tr><td>Propeller</td><td>36-inch Folding</td></tr>
+        <tr><td>GPS &amp; Auto Return</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Night Flight</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Waterproof</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Video Transmission</td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Obstacle Avoidance</td><td>Auto + Optional Waveform Radar</td></tr>
+        <tr><td>Foldable Body</td><td>Horizontal Folding</td></tr>
+        <tr><td>Target Crops</td><td>All Crops &amp; Fruit Trees</td></tr>
+        <tr><td>Terrain</td><td>All Terrains</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- COMPARE -->
+    <div class="sp" id="panel-cmp">
+      <div class="tw rv"><table><thead><tr><th>Specification</th><th>Mehra X-16</th><th>Mehra X-20 ⭐</th></tr></thead><tbody>
+        <tr><td>Tank Capacity</td><td>16 L</td><td>20 L</td></tr>
+        <tr><td>Max Payload</td><td>16 KG</td><td>20 KG</td></tr>
+        <tr><td>Max Takeoff Weight</td><td>40 KG</td><td>43.8 KG</td></tr>
+        <tr><td>Spray Width</td><td>4–6 m</td><td>5–7 m</td></tr>
+        <tr><td>Flow Rate</td><td>5 L/min</td><td>8 L/min</td></tr>
+        <tr><td>Coverage/Day</td><td>500 acres</td><td>600 acres</td></tr>
+        <tr><td>Propeller</td><td>34-inch</td><td>36-inch</td></tr>
+        <tr><td>Battery</td><td>12S 16000mAh</td><td>14S 20000mAh</td></tr>
+        <tr><td>Power System</td><td>X9</td><td>X9PLUS</td></tr>
+        <tr><td>Night Flight</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Waterproof</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>GPS Auto Return</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Best For</td><td>Mid-size farms</td><td>Large farms, max output</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<div class="gl"></div>
+
+<!-- WHY -->
+<div class="sfc sc" id="why">
+  <p class="slbl c" style="justify-content:center" data-k="w0">Our Advantage</p>
+  <h2 class="stl rv" data-k="w1">Why Choose <span class="gd">MoDrones</span>?</h2>
+  <div class="wg">
+    <div class="wc rv"><div class="wi">🌾</div><div class="wt" data-k="w1t">Built for India</div><div class="wd" data-k="w1d">From Punjabi wheat fields to Kerala coconut groves. Every crop, every terrain across India.</div></div>
+    <div class="wc rv" style="transition-delay:.08s"><div class="wi">💰</div><div class="wt" data-k="w2t">Reduce Costs</div><div class="wd" data-k="w2d">Precision spraying cuts pesticide use by up to 30%. ROI typically within 1 growing season.</div></div>
+    <div class="wc rv" style="transition-delay:.16s"><div class="wi">⚡</div><div class="wt" data-k="w3t">10× Faster</div><div class="wd" data-k="w3d">One drone replaces 15–20 manual sprayers per day. Perfect timing, every time.</div></div>
+    <div class="wc rv"><div class="wi">🔒</div><div class="wt" data-k="w4t">Farmer Safety</div><div class="wd" data-k="w4d">Eliminates chemical exposure for workers. Protecting India's farming families from hazards.</div></div>
+    <div class="wc rv" style="transition-delay:.08s"><div class="wi">🛰️</div><div class="wt" data-k="w5t">Smart Tech</div><div class="wd" data-k="w5d">AI route planning, obstacle detection, auto recovery. No drone expertise needed to operate.</div></div>
+    <div class="wc rv" style="transition-delay:.16s"><div class="wi">🔧</div><div class="wt" data-k="w6t">After-Sales Support</div><div class="wd" data-k="w6d">Full service, maintenance tools, spare parts and technical support included.</div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- APPS -->
+<div class="sfc sc appsec" id="apps">
+  <p class="slbl c" style="justify-content:center" data-k="ap0">Use Cases</p>
+  <h2 class="stl rv" data-k="ap1">Crops We <span class="gd">Protect</span></h2>
+  <div class="ag2">
+    <div class="ac rv"><img class="ai" src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=80" alt="Rice Paddy" loading="lazy"><div class="ab"><div class="aico">🌾</div><div class="an" data-k="a1n">Rice &amp; Paddy</div><div class="ad" data-k="a1d">Waterproof design handles flooded paddy fields</div></div></div>
+    <div class="ac rv" style="transition-delay:.08s"><img class="ai" src="https://images.unsplash.com/photo-1535379453347-1ffd615e2e08?w=400&q=80" alt="Cotton Fields" loading="lazy"><div class="ab"><div class="aico">🌿</div><div class="an" data-k="a2n">Cotton</div><div class="ad" data-k="a2d">Uniform coverage for bollworm control</div></div></div>
+    <div class="ac rv" style="transition-delay:.16s"><img class="ai" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&q=80" alt="Vegetable Farm" loading="lazy"><div class="ab"><div class="aico">🥬</div><div class="an" data-k="a3n">Vegetables</div><div class="ad" data-k="a3d">Precision micro-dosing for delicate crops</div></div></div>
+    <div class="ac rv" style="transition-delay:.24s"><img class="ai" src="https://images.unsplash.com/photo-1601564921647-b446839a013f?w=400&q=80" alt="Fruit Orchards" loading="lazy"><div class="ab"><div class="aico">🍎</div><div class="an" data-k="a4n">Fruit Orchards</div><div class="ad" data-k="a4d">Deep canopy penetration for mango, apple, citrus</div></div></div>
+  </div>
+</div>
+
+<div class="gl"></div>
+
+<!-- CONTACT -->
+<div class="sfc sc" id="contact">
+  <p class="slbl c" style="justify-content:center" data-k="ct0">Get In Touch</p>
+  <h2 class="stl rv" data-k="ct1">Ready to <span class="gd">Transform</span> Your Farm?</h2>
+  <p class="sdsc c rv" data-k="ct2">Contact us for a demo, pricing, or to learn how Mehra X drones can help you.</p>
+  <div class="cg">
+    <div class="cc rv"><div class="ci">📞</div><div class="clb" data-k="c1l">Phone</div><div class="cv">+91 91602 45527</div><a class="cb" href="tel:+919160245527" data-k="c1b">CALL NOW</a></div>
+    <div class="cc rv" style="transition-delay:.08s"><div class="ci">📧</div><div class="clb" data-k="c2l">Email</div><div class="cv">Modronetech@gmail.com</div><a class="cb" href="mailto:Modronetech@gmail.com" data-k="c2b">SEND EMAIL</a></div>
+    <div class="cc rv" style="transition-delay:.16s">
+      <div class="ci">💬</div><div class="clb" data-k="c3l">WhatsApp</div><div class="cv">+91 91602 45527</div>
+      <a class="wab" href="https://wa.me/919160245527?text=Hello%20MoDrones!%20I%20am%20interested%20in%20your%20agricultural%20drones." target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-k="c3b">CHAT NOW</span>
+      </a>
+    </div>
+    <div class="cc rv" style="transition-delay:.24s"><div class="ci">📍</div><div class="clb" data-k="c4l">Address</div><div class="cadr">4-8-36/2, Yadavula Street,<br>Ward No. 25, Repalle,<br>Bapatla District,<br>Andhra Pradesh — 522265</div><a class="cb" href="https://maps.google.com/?q=Repalle+Bapatla+Andhra+Pradesh+522265" target="_blank" rel="noopener" data-k="c4b">VIEW ON MAP</a></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftl">MoDrones</div>
+  <div class="fts" data-k="ft">Innovative Technologies · Agriculture Drones</div>
+  <div class="ftlinks">
+    <a href="#about" data-k="n1">About</a>
+    <a href="#models" data-k="n2">Models</a>
+    <a href="#specs" data-k="n3">Specs</a>
+    <a href="#apps" data-k="n4">Applications</a>
+    <a href="#contact" data-k="n5">Contact</a>
+    <a href="mailto:Modronetech@gmail.com">Modronetech@gmail.com</a>
+  </div>
+  <div class="ftc">© 2025 MoDrones Innovative Technologies · Repalle, Andhra Pradesh · <a href="tel:+919160245527">+91 91602 45527</a></div>
+</footer>
+
+<script>
+var T={
+en:{n1:"About",n2:"Models",n3:"Specifications",n4:"Applications",n5:"Contact",
+h1:"🌾 Future of Precision Agriculture",h2:"Innovative Technologies",
+h3:"Revolutionizing Indian Agriculture with Autonomous Spraying Drones — Mehra X-16 & Mehra X-20",
+h4:"Explore Models",h5:"View Specifications",h6:"Scroll",
+s1:"Acres / Day Coverage",s2:"KG Max Payload (X-20)",s3:"Hours Power System Life",s4:"Year Frame Lifespan",
+a0:"Who We Are",a1:"Pioneering <span class='gd'>Drone Technology</span> for Indian Farmers",
+a2:"MoDrones Innovative Technologies is dedicated to transforming agriculture across India. Our Mehra X series drones deliver autonomous, precise crop protection — covering up to 600 acres per day.",
+af1t:"Fully Autonomous",af1d:"AI-powered route planning, zero manual effort",
+af2t:"Precision Spraying",af2d:"Variable spray width 4-7m, reducing waste",
+af3t:"Military-Grade Build",af3d:"Aerospace carbon fibre & aluminium",
+af4t:"Night Operations",af4d:"24/7 crop protection capability",
+m0:"Our Fleet",m1:"The <span class='gd'>Mehra X</span> Series",m2:"Two powerful drones for every terrain, every crop, every need.",
+m3:"16L Precision Agriculture Drone",m4:"20L Advanced Agriculture Drone",
+tk:"Tank",pl:"Payload",sw:"Spray Width",cv:"Coverage",vs:"View Specs",fl:"FLAGSHIP",
+sp0:"Technical Details",sp1:"Complete <span class='gd'>Specifications</span>",sp2:"Every detail of both Mehra X drones with visual explanations.",
+tb1:"Mehra X-16",tb2:"Mehra X-20",tb3:"Compare Both",
+c1:"Structure & Dimensions",c2:"Power & Performance",c3:"Spray System",c4:"Navigation & Smart Systems",ct:"Full Specification Table",
+f1n:"Frame Material",f2n:"Folded Dimensions",f3n:"Propeller",
+p1n:"Battery Pack",p2n:"Power System",p3n:"Night Flight",
+s1n:"Spray Width",s2n:"Spray Nozzle",s3n:"Daily Coverage",
+n1n:"GPS & Auto Navigation",n2n:"Obstacle Avoidance",n3n:"Remote Controller",
+f1d:"Military-grade 40mm carbon fibre arms with aerospace aluminium. Built for 10+ years of heavy agricultural use.",
+f2d:"Lateral folding for ultra-compact transport. Fits in any vehicle — easy to carry to remote fields.",
+f3d:"Large folding propellers generate massive lift for 16 KG payloads. Fold-away design protects blades.",
+p1d:"High-voltage 16,000mAh lithium pack. Supports 7–20 minutes of flight with fast-charging.",
+p2d:"Waterproof X9 brushless motors with fully sealed ESC rated for 100,000+ hours.",
+p3d:"Built-in night flight systems for round-the-clock crop protection. Night spraying reduces evaporation.",
+s1d:"Core 4m spray width expanding to 6m. Adapts to crop rows — minimises waste per flight.",
+s2d:"High-speed mist or pressure nozzles delivering fine, even droplets for complete coverage.",
+s3d:"Replaces 50+ manual sprayers per day. Dramatically cuts labour cost and improves timing.",
+n1d:"Full autonomous route planning, A-B point memory, 5km range. Auto return on low battery.",
+n2d:"Detects trees, power lines and structures. Automatically reroutes to prevent collisions.",
+n3d:"5.5-inch touchscreen with live video feed. Manual, smart and fully automatic modes.",
+x20f1d:"Aerospace carbon fibre frame tuned for 43.8 KG takeoff. Same 10+ year military-grade build.",
+x20f2d:"Despite 4 KG extra payload, folds to identical compact size. Quick tool-free assembly.",
+x20f3d:"36-inch paddles — 2 inches larger than X-16 — for extra lift under 20 KG payload.",
+x20p1d:"14-series 20,000mAh — 25% more than X-16. Higher voltage for X9PLUS motor power.",
+x20p2d:"X9PLUS delivers higher torque and thrust. Paired with 14S battery for maximum efficiency.",
+x20p3d:"Maximum stability rating ✓✓✓. Auto-corrects against Force-7 winds for consistent spray patterns.",
+x20s1d:"1 metre wider than X-16 plus larger tank gives 20% efficiency advantage per flight.",
+x20s2d:"Optional 8 L/min ultra-high-pressure nozzle — 60% higher flow. Ideal for dense foliage.",
+x20s3d:"100 more acres daily than X-16. Protects 2.4 million sq. metres of crops per day.",
+w0:"Our Advantage",w1:"Why Choose <span class='gd'>MoDrones</span>?",
+w1t:"Built for India",w1d:"From Punjabi wheat to Kerala coconuts. Every crop and terrain.",
+w2t:"Reduce Costs",w2d:"Precision spraying cuts pesticide use by 30%. ROI in 1 season.",
+w3t:"10× Faster",w3d:"One drone replaces 15–20 manual sprayers. Perfect timing every time.",
+w4t:"Farmer Safety",w4d:"Eliminates chemical exposure. Protecting India's farming families.",
+w5t:"Smart Tech",w5d:"AI route planning, obstacle detection, auto recovery. Easy to operate.",
+w6t:"After-Sales Support",w6d:"Full service, maintenance tools, spare parts included.",
+ap0:"Use Cases",ap1:"Crops We <span class='gd'>Protect</span>",
+a1n:"Rice & Paddy",a1d:"Waterproof design handles flooded paddy fields",
+a2n:"Cotton",a2d:"Uniform coverage for bollworm control",
+a3n:"Vegetables",a3d:"Precision micro-dosing for delicate crops",
+a4n:"Fruit Orchards",a4d:"Deep canopy penetration for mango, apple, citrus",
+ct0:"Get In Touch",ct1:"Ready to <span class='gd'>Transform</span> Your Farm?",ct2:"Contact us for a demo, pricing, or to learn how Mehra X drones can help you.",
+c1l:"Phone",c2l:"Email",c3l:"WhatsApp",c4l:"Address",
+c1b:"CALL NOW",c2b:"SEND EMAIL",c3b:"CHAT NOW",c4b:"VIEW ON MAP",
+ft:"Innovative Technologies · Agriculture Drones"},
+
+te:{n1:"గురించి",n2:"మోడళ్లు",n3:"వివరాలు",n4:"అనువర్తనాలు",n5:"సంప్రదించండి",
+h1:"🌾 ఖచ్చితమైన వ్యవసాయం భవిష్యత్తు",h2:"ఆవిష్కరణ సాంకేతికతలు",
+h3:"స్వయంచాలక స్ప్రేయింగ్ డ్రోన్లతో భారతీయ వ్యవసాయ విప్లవం — మెహ్రా X-16 & మెహ్రా X-20",
+h4:"మోడళ్లు చూడండి",h5:"వివరాలు చూడండి",h6:"స్క్రోల్",
+s1:"ఎకరాలు / రోజు",s2:"KG గరిష్ఠ పేలోడ్",s3:"గంటలు జీవితకాలం",s4:"సంవత్సరాల ఫ్రేమ్",
+a0:"మేము ఎవరు",a1:"భారతీయ రైతులకు <span class='gd'>డ్రోన్ సాంకేతికత</span>",
+a2:"MoDrones భారతదేశవ్యాప్తంగా వ్యవసాయాన్ని మార్చడానికి అంకితమైంది. మా డ్రోన్లు రోజుకు 600 ఎకరాల వరకు పంటను రక్షిస్తాయి.",
+af1t:"పూర్తి స్వయంచాలక",af1d:"AI మార్గ నిర్ణయం",
+af2t:"ఖచ్చితమైన స్ప్రేయింగ్",af2d:"4-7m స్ప్రే వెడల్పు",
+af3t:"సైనిక నిర్మాణం",af3d:"ఏరోస్పేస్ కార్బన్ ఫైబర్",
+af4t:"రాత్రి ఆపరేషన్లు",af4d:"24/7 పంట రక్షణ",
+m0:"మా డ్రోన్లు",m1:"<span class='gd'>మెహ్రా X</span> సీరీస్",m2:"ప్రతి భూమికి, ప్రతి పంటకు రెండు శక్తివంతమైన డ్రోన్లు.",
+m3:"16L వ్యవసాయ డ్రోన్",m4:"20L అడ్వాన్స్డ్ డ్రోన్",
+tk:"ట్యాంక్",pl:"పేలోడ్",sw:"స్ప్రే వెడల్పు",cv:"కవరేజ్",vs:"వివరాలు",fl:"ఫ్లాగ్‌షిప్",
+sp0:"సాంకేతిక వివరాలు",sp1:"పూర్తి <span class='gd'>వివరాలు</span>",sp2:"రెండు మెహ్రా X డ్రోన్ల సాంకేతిక వివరాలు.",
+tb1:"మెహ్రా X-16",tb2:"మెహ్రా X-20",tb3:"రెండూ పోల్చండి",
+c1:"నిర్మాణం & కొలతలు",c2:"శక్తి & పనితీరు",c3:"స్ప్రే సిస్టమ్",c4:"నావిగేషన్ సిస్టమ్",ct:"పూర్తి టేబుల్",
+f1n:"ఫ్రేమ్",f2n:"మడతపెట్టిన కొలతలు",f3n:"ప్రొపెల్లర్",
+p1n:"బ్యాటరీ",p2n:"పవర్ సిస్టమ్",p3n:"రాత్రి ఫ్లైట్",
+s1n:"స్ప్రే వెడల్పు",s2n:"స్ప్రే నాజిల్",s3n:"రోజువారీ కవరేజ్",
+n1n:"GPS నావిగేషన్",n2n:"అడ్డంకి నివారణ",n3n:"రిమోట్ కంట్రోలర్",
+f1d:"40mm కార్బన్ ఫైబర్ ఆర్మ్‌లు, 10+ సంవత్సరాల జీవితకాలం.",
+f2d:"లేటరల్ ఫోల్డింగ్, ఏ వాహనంలోనైనా తీసుకెళ్ళవచ్చు.",
+f3d:"34 అంగుళాల మడత ప్రొపెల్లర్లు, 16 KG పేలోడ్ కోసం.",
+p1d:"12S 16,000mAh హై-వోల్టేజ్ బ్యాటరీ.",
+p2d:"X9 బ్రష్‌లెస్ మోటార్, 100,000+ గంటల రేటింగ్.",
+p3d:"24/7 పంట రక్షణ, రాత్రి స్ప్రేయింగ్.",
+s1d:"4-6 మీటర్ల స్ప్రే వెడల్పు.",
+s2d:"5 L/min ప్రవాహ రేటు.",
+s3d:"రోజుకు 500 ఎకరాలు.",
+n1d:"స్వయంచాలక GPS నావిగేషన్.",
+n2d:"స్వయంచాలక అడ్డంకి నివారణ.",
+n3d:"5.5 అంగుళాల స్క్రీన్ కంట్రోలర్.",
+x20f1d:"43.8 KG కోసం ఫ్రేమ్.",x20f2d:"అదే కాంపాక్ట్ పరిమాణం.",
+x20f3d:"36 అంగుళాల పాడిల్స్.",x20p1d:"14S 20,000mAh బ్యాటరీ.",
+x20p2d:"X9PLUS అధిక శక్తి.",x20p3d:"గరిష్ఠ స్థిరత్వం ✓✓✓.",
+x20s1d:"5-7m స్ప్రే వెడల్పు.",x20s2d:"8 L/min అల్ట్రా-ప్రెషర్.",x20s3d:"రోజుకు 600 ఎకరాలు.",
+w0:"మా ప్రయోజనం",w1:"<span class='gd'>MoDrones</span>ని ఎందుకు ఎంచుకోవాలి?",
+w1t:"భారతీయ వ్యవసాయానికి",w1d:"ప్రతి పంటకు, ప్రతి భూభాగానికి అనుకూలం.",
+w2t:"ఖర్చులు తగ్గించండి",w2d:"పురుగుమందుల వాడకాన్ని 30% తగ్గిస్తుంది.",
+w3t:"10× వేగంగా",w3d:"ఒక డ్రోన్ 15-20 మాన్యువల్ స్ప్రేయర్లను భర్తీ చేస్తుంది.",
+w4t:"రైతు భద్రత",w4d:"రసాయన ప్రమాదాల నుండి రైతులను రక్షిస్తుంది.",
+w5t:"స్మార్ట్ టెక్నాలజీ",w5d:"AI మార్గ నిర్ణయం, స్వయంచాలక రికవరీ.",
+w6t:"అమ్మకాల తర్వాత మద్దతు",w6d:"సమగ్ర సేవ, విడిభాగాలు అందుబాటులో.",
+ap0:"వ్యవసాయ అనువర్తనాలు",ap1:"మేము రక్షించే <span class='gd'>పంటలు</span>",
+a1n:"వరి & ధాన్యం",a1d:"వరి పొలాలకు అనువైనది",
+a2n:"పత్తి",a2d:"పత్తి తోటలలో సమాన కవరేజ్",
+a3n:"కూరగాయలు",a3d:"సున్నితమైన పంటలకు ఖచ్చితమైన స్ప్రేయింగ్",
+a4n:"పండ్ల తోటలు",a4d:"మామిడి, యాపిల్, నిమ్మకు అనువైనది",
+ct0:"సంప్రదించండి",ct1:"మీ వ్యవసాయాన్ని <span class='gd'>మార్చడానికి</span> సిద్ధంగా ఉన్నారా?",ct2:"ప్రదర్శన లేదా ధర కోసం MoDronesను సంప్రదించండి.",
+c1l:"ఫోన్",c2l:"ఇమెయిల్",c3l:"వాట్సాప్",c4l:"చిరునామా",
+c1b:"కాల్ చేయండి",c2b:"ఇమెయిల్ పంపండి",c3b:"చాట్ చేయండి",c4b:"మ్యాప్ చూడండి",
+ft:"ఆవిష్కరణ సాంకేతికతలు · వ్యవసాయ డ్రోన్లు"},
+
+hi:{n1:"के बारे में",n2:"मॉडल",n3:"विशेषताएं",n4:"अनुप्रयोग",n5:"संपर्क",
+h1:"🌾 सटीक कृषि का भविष्य",h2:"नवाचार प्रौद्योगिकी",
+h3:"स्वायत्त स्प्रेयिंग ड्रोन से भारतीय कृषि में क्रांति — मेहरा X-16 और मेहरा X-20",
+h4:"मॉडल देखें",h5:"विशेषताएं देखें",h6:"स्क्रॉल",
+s1:"एकड़/दिन कवरेज",s2:"KG अधिकतम पेलोड",s3:"घंटे सिस्टम जीवन",s4:"वर्ष फ्रेम जीवनकाल",
+a0:"हम कौन हैं",a1:"भारतीय किसानों के लिए <span class='gd'>ड्रोन तकनीक</span>",
+a2:"MoDrones भारत भर में कृषि बदलने के लिए समर्पित है। हमारे ड्रोन प्रतिदिन 600 एकड़ फसल की सुरक्षा करते हैं।",
+af1t:"पूर्णतः स्वायत्त",af1d:"AI मार्ग नियोजन",
+af2t:"सटीक छिड़काव",af2d:"4-7m स्प्रे चौड़ाई",
+af3t:"सैन्य-ग्रेड निर्माण",af3d:"एयरोस्पेस कार्बन फाइबर",
+af4t:"रात्रि संचालन",af4d:"24/7 फसल सुरक्षा",
+m0:"हमारे ड्रोन",m1:"<span class='gd'>मेहरा X</span> सीरीज",m2:"हर इलाके, हर फसल के लिए दो शक्तिशाली ड्रोन।",
+m3:"16L सटीक कृषि ड्रोन",m4:"20L उन्नत कृषि ड्रोन",
+tk:"टैंक",pl:"पेलोड",sw:"स्प्रे चौड़ाई",cv:"कवरेज",vs:"विवरण देखें",fl:"फ्लैगशिप",
+sp0:"तकनीकी विवरण",sp1:"पूर्ण <span class='gd'>विशेषताएं</span>",sp2:"दोनों मेहरा X ड्रोन की पूरी जानकारी।",
+tb1:"मेहरा X-16",tb2:"मेहरा X-20",tb3:"दोनों की तुलना",
+c1:"संरचना और आयाम",c2:"शक्ति और उड़ान",c3:"स्प्रे सिस्टम",c4:"नेविगेशन सिस्टम",ct:"पूर्ण तालिका",
+f1n:"फ्रेम सामग्री",f2n:"मुड़े आयाम",f3n:"प्रोपेलर",
+p1n:"बैटरी",p2n:"पावर सिस्टम",p3n:"रात्रि उड़ान",
+s1n:"स्प्रे चौड़ाई",s2n:"स्प्रे नोजल",s3n:"दैनिक कवरेज",
+n1n:"GPS नेविगेशन",n2n:"बाधा निवारण",n3n:"रिमोट कंट्रोलर",
+f1d:"40mm कार्बन फाइबर, 10+ साल का जीवनकाल।",
+f2d:"लेटरल फोल्डिंग, किसी भी वाहन में आसानी से।",
+f3d:"34 इंच प्रोपेलर, 16 KG पेलोड के लिए।",
+p1d:"12S 16,000mAh हाई-वोल्टेज बैटरी।",
+p2d:"X9 ब्रशलेस मोटर, 100,000+ घंटे।",
+p3d:"24/7 रात्रि उड़ान क्षमता।",
+s1d:"4-6 मीटर स्प्रे चौड़ाई।",
+s2d:"5 L/मिनट प्रवाह दर।",
+s3d:"प्रतिदिन 500 एकड़।",
+n1d:"स्वायत्त GPS नेविगेशन।",
+n2d:"स्वचालित बाधा निवारण।",
+n3d:"5.5 इंच स्क्रीन कंट्रोलर।",
+x20f1d:"43.8 KG के लिए फ्रेम।",x20f2d:"समान कॉम्पैक्ट आकार।",
+x20f3d:"36 इंच पैडल।",x20p1d:"14S 20,000mAh बैटरी।",
+x20p2d:"X9PLUS उच्च शक्ति।",x20p3d:"अधिकतम स्थिरता ✓✓✓।",
+x20s1d:"5-7m स्प्रे चौड़ाई।",x20s2d:"8 L/मिनट नोजल।",x20s3d:"प्रतिदिन 600 एकड़।",
+w0:"हमारा लाभ",w1:"<span class='gd'>MoDrones</span> क्यों चुनें?",
+w1t:"भारत के लिए",w1d:"हर फसल और हर इलाके के लिए।",
+w2t:"लागत कम करें",w2d:"कीटनाशक 30% कम। 1 सीजन में ROI।",
+w3t:"10× तेज",w3d:"1 ड्रोन = 15-20 मैनुअल स्प्रेयर।",
+w4t:"किसान सुरक्षा",w4d:"रासायनिक जोखिम से सुरक्षा।",
+w5t:"स्मार्ट तकनीक",w5d:"AI मार्ग, स्वतः रिकवरी।",
+w6t:"बिक्री बाद सेवा",w6d:"पूरी सेवा, स्पेयर पार्ट्स।",
+ap0:"उपयोग",ap1:"फसलें जो हम <span class='gd'>सुरक्षित</span> करते हैं",
+a1n:"चावल और धान",a1d:"धान के खेतों के लिए",
+a2n:"कपास",a2d:"बागानों में एकसमान कवरेज",
+a3n:"सब्जियां",a3d:"नाजुक फसलों के लिए",
+a4n:"फल बाग",a4d:"आम, सेब, खट्टे के लिए",
+ct0:"संपर्क",ct1:"अपने खेत को <span class='gd'>बदलें</span>?",ct2:"डेमो या मूल्य के लिए संपर्क करें।",
+c1l:"फोन",c2l:"ईमेल",c3l:"व्हाट्सएप",c4l:"पता",
+c1b:"अभी कॉल",c2b:"ईमेल भेजें",c3b:"चैट करें",c4b:"मानचित्र देखें",
+ft:"नवाचार प्रौद्योगिकी · कृषि ड्रोन"}
+};
+
+var lang="en";
+function setLang(l){
+  lang=l;
+  document.body.className=l==="en"?"":l;
+  document.querySelectorAll(".lb").forEach(function(b){
+    b.classList.toggle("on",(l==="en"&&b.textContent==="EN")||(l==="te"&&b.textContent==="తె")||(l==="hi"&&b.textContent==="हि"));
+  });
+  var tr=T[l]||T.en;
+  document.querySelectorAll("[data-k]").forEach(function(el){
+    var v=tr[el.getAttribute("data-k")];
+    if(v!=null){if(v.indexOf("<")>-1)el.innerHTML=v;else el.textContent=v;}
+  });
+  var tip=document.getElementById("ftip");
+  if(tip)tip.textContent=l==="te"?"వాట్సాప్‌లో మాట్లాడండి":l==="hi"?"WhatsApp पर चैट करें":"Chat on WhatsApp";
+}
+
+function switchTab(id){
+  ["x16","x20","cmp"].forEach(function(t){
+    var tb=document.getElementById("tb"+t.replace("x","").replace("cmp","cm"));
+    if(tb)tb.classList.remove("on");
+    var p=document.getElementById("panel-"+t);
+    if(p)p.classList.remove("on");
+  });
+  var tbEl=document.getElementById("tb"+(id==="cmp"?"cm":id.replace("x","")));if(tbEl)tbEl.classList.add("on");
+  var panel=document.getElementById("panel-"+id);
+  if(panel){
+    panel.classList.add("on");
+    setTimeout(function(){panel.querySelectorAll(".rv").forEach(function(e){rvo.observe(e);});},50);
+  }
+}
+
+function openSpec(id){
+  document.getElementById("specs").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){switchTab(id);},700);
+}
+
+function togMenu(){
+  var m=document.getElementById("mn"),h=document.getElementById("ham");
+  m.classList.toggle("op");h.classList.toggle("op");
+}
+function closeMn(){
+  document.getElementById("mn").classList.remove("op");
+  document.getElementById("ham").classList.remove("op");
+}
+document.addEventListener("click",function(e){
+  var m=document.getElementById("mn"),h=document.getElementById("ham");
+  if(m.classList.contains("op")&&!m.contains(e.target)&&!h.contains(e.target))closeMn();
+});
+
+window.addEventListener("scroll",function(){
+  document.getElementById("nav").classList.toggle("sm",window.scrollY>60);
+},{passive:true});
+
+var rvo=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rvo.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach(function(e){rvo.observe(e);});
+
+var counted=false;
+new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting&&!counted){
+      counted=true;
+      document.querySelectorAll("[data-count]").forEach(function(el){
+        var t=parseInt(el.getAttribute("data-count")),s=Date.now();
+        (function tick(){
+          var p=Math.min((Date.now()-s)/2000,1),v=Math.round(t*(1-Math.pow(1-p,3)));
+          el.textContent=(t>=10000?v.toLocaleString("en-IN"):v)+"+";
+          if(p<1)requestAnimationFrame(tick);
+        })();
+      });
+    }
+  });
+},{threshold:0.3}).observe(document.getElementById("stats"));
+</script>
+</body>
+</html>
